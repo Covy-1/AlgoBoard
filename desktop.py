@@ -2,7 +2,7 @@ import json, sqlite3, secrets, subprocess as sp, tempfile, webbrowser, os, sys, 
 import urllib.request
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-APP_VERSION='1.0.0'
+APP_VERSION='1.0.1'
 root=Path(__file__).resolve().parent
 appdata=Path(os.environ['LOCALAPPDATA'])/'Covy'
 home=appdata/'Data'

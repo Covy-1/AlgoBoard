@@ -46,7 +46,7 @@ Section
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "DisplayName" "Covy 白板练习室"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "DisplayIcon" "$INSTDIR\Covy.exe"
- WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "DisplayVersion" "1.0.0"
+ WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "DisplayVersion" "1.0.1"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Covy" "UninstallString" '"$INSTDIR\Uninstall.exe"'
  done:
 SectionEnd

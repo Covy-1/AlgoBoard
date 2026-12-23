@@ -355,12 +355,44 @@ div.CodeMirror-dragcursors {
 span.CodeMirror-selectedtext { background: none; }
 
 #pad{flex:1;min-height:0;position:relative}
-.CodeMirror{position:absolute;inset:0;height:100%;font:16px/1.65 Consolas,monospace;background:#1e1e1e;color:#d4d4d4}
+.CodeMirror{position:absolute;inset:0;height:100%;font:16px/1.65 "Cascadia Code",Consolas,monospace;background:#1e1e1e;color:#d4d4d4}
 .CodeMirror textarea{padding:0}
 .CodeMirror-lines{padding:14px 0}.CodeMirror-gutters{background:#1e1e1e;border:0}.CodeMirror-linenumber{color:#858585;padding:0 16px}
 .CodeMirror-cursor{border-left:2px solid #eee}.CodeMirror-activeline-background{background:#282828}
 .CodeMirror .CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#264f78}
 .cm-keyword{color:#c586c0}.cm-def,.cm-property,.cm-builtin{color:#dcdcaa}.cm-string,.cm-string-2{color:#ce9178}.cm-variable,.cm-variable-2{color:#9cdcfe}.cm-number{color:#b5cea8}.cm-atom,.cm-meta{color:#569cd6}.cm-type,.cm-variable-3{color:#4ec9b0}.cm-comment{color:#79a666}
+/* 4-space indentation guides, similar to VS Code. */
+.CodeMirror-linebackground.cm-indent-guides{background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(4ch - 1px),rgba(112,124,140,.42) calc(4ch - 1px),rgba(112,124,140,.42) 4ch);background-position:0 0;background-repeat:no-repeat}
+.CodeMirror-linebackground.cm-indent-guides-1{background-size:4ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-2{background-size:8ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-3{background-size:12ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-4{background-size:16ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-5{background-size:20ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-6{background-size:24ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-7{background-size:28ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-8{background-size:32ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-9{background-size:36ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-10{background-size:40ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-11{background-size:44ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-12{background-size:48ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-13{background-size:52ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-14{background-size:56ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-15{background-size:60ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-16{background-size:64ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-17{background-size:68ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-18{background-size:72ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-19{background-size:76ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-20{background-size:80ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-21{background-size:84ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-22{background-size:88ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-23{background-size:92ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-24{background-size:96ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-25{background-size:100ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-26{background-size:104ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-27{background-size:108ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-28{background-size:112ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-29{background-size:116ch 100%}
+.CodeMirror-linebackground.cm-indent-guides-30{background-size:120ch 100%}
 #left{min-width:0;flex:45 1 0}
 #right{flex:55 1 0}
 #left.folded,#right.folded{display:none}
@@ -440,6 +472,7 @@ dialog button{background:#313640}dialog .go{background:#a2edc1;color:#153124}
 <div>运行 / 提交 <kbd>Ctrl + Enter / Ctrl + Shift + Enter</kbd></div>
 <div>停止运行或调试 <kbd>Shift + F5</kbd></div>
 <div>缩进 / 减少缩进 <kbd>Tab / Shift + Tab</kbd></div>
+<div>行首缩进回退 <kbd>Backspace</kbd></div>
 <div>撤销 / 重做 <kbd>Ctrl + Z / Ctrl + Y</kbd></div>
 <div>设置断点 <kbd>点击行号</kbd></div>
 <div>快捷键帮助 <kbd>F1</kbd></div>
@@ -569,7 +602,7 @@ body.focus main{height:100vh!important}
 <p>这里还没有题目。导入你有权使用的 JSON 文件，或手动创建第一份复习题库。</p>
 <div class=row><button onclick="api('template').then(downloadBank)">下载格式模板</button><button class=go onclick="showHub('bank')">题库管理</button></div></section>
 <dialog id=intro aria-labelledby=welcomeTitle><img class=logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNjIiIGZpbGw9IiMxMDI2MjIiLz4KPHBhdGggZD0iTTUyIDE3OSBMMTEyIDYxIFExMjIgNDMgMTMzIDYxIEwxODEgMTQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5M2VmYzAiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTA5IDE4MiBMMjAwIDE4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmZGY3IiBzdHJva2Utd2lkdGg9IjIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTIxIiBjeT0iMTMwIiByPSIxMiIgZmlsbD0iIzkzZWZjMCIvPgo8L3N2Zz4NCg=="><h2 id=welcomeTitle>欢迎使用 Covy 白板练习室</h2>
-<p>刷过力扣 Hot 100，想知道自己还会做多少题？在这里，切到下一题时会清空白板。再回来时，你看到的是题目和空白编辑器，先自己写，再按需查看提交记录。</p>
+<p>刷过力扣 Hot 100，想知道自己还会做多少题？从一道题切到另一道题时，未提交的代码和标准输入会保存为草稿；回到题目时不会自动覆盖白板，只有存在草稿时才显示恢复按钮。成功提交后草稿会自动删除，不需要先点“清空白板”。</p>
 <p><strong>应用不附带题库。</strong>请自行导入有权使用的 JSON 题库，或在题库管理中手动录题。</p>
 <small>已内置 Python、Java、C 和 C++。代码会在你的电脑上执行，请只运行可信代码。</small>
 <div class=row><button id=welcomeClose disabled>稍后导入</button><button id=welcomeImport class=go disabled>请稍候 3 秒</button></div></dialog>
@@ -580,7 +613,7 @@ body.focus main{height:100vh!important}
 <div id=panel hidden><div id=listTools hidden><input id=filterBox placeholder="搜索题号或题名"><button id=topicToggle></button></div><div id=filters hidden><select id=fltDiff><option value="">难度</option><option value=1>简单</option><option value=2>中等</option><option value=3>困难</option></select><select id=fltLevel><option value="">掌握程度</option></select><select id=fltDone><option value="">本轮状态</option><option value=yes>已提交</option><option value=no>未提交</option></select><select id=fltTimes><option value="">练习次数</option><option value=0>未练习</option><option value=1>1 次</option><option value=2>2 次</option><option value=many>3 次及以上</option></select><button id=onlyStar>★ 收藏</button><button id=resetFilters>重置</button></div><div id=items></div></div></section>
 <div id=grip title="拖动调节宽度 · 双击重置"></div>
 <section id=right><nav><select id=lang><option>Python 3</option><option>Java</option><option>C++</option><option>C</option></select><select id=clockMode aria-label="计时模式" title="自动计时从首次键入字符开始"><option value=manual>手动计时</option><option value=auto>自动计时</option></select><button id=timer title="点击开始或暂停计时">▷ 00:00</button><span></span><button id=debugBtn title="点击行号设置断点，无断点时从首行开始" onclick="debugAction('start')">调试</button><div id=controls hidden><button onclick="debugAction('step')">单步</button> <button onclick="debugAction('continue')">继续</button> <button onclick="stopDebug()">停止</button></div><button id=halt hidden onclick="stopJob()">停止</button><button id=play onclick="execute(false)">▷ 运行</button><button id=submit onclick="execute(true)">提交</button></nav>
-<div id=tools><small id=fontLabel title="Ctrl + 滚轮">16 px</small><button id=draftRestore hidden onclick="restoreQuestionDraft()">↺ 发现草稿，点击恢复</button><button onclick="clearBoard()">清空白板</button><button id=focusBtn onclick="focusMode()">专注</button><button onclick="helpBox.showModal()">F1 帮助</button></div><div id=fileStrip></div><div id=stack><div id="pad"></div><div id=splitY title="上下拖动调整终端高度，双击还原"></div><div id=terminalPane><footer><button id=outputBtn onclick="consoleTab(false)">终端</button><button id=inputBtn onclick="consoleTab(true)">标准输入</button><span></span><small>Ctrl + Enter 运行</small></footer><pre id=out></pre><textarea id=stdinBox placeholder="每行输入一组数据，供 input() 或 Scanner 读取"></textarea></div></div></section></main>
+<div id=tools><small id=fontLabel title="Ctrl + 滚轮">16 px</small><button id=draftRestore hidden onclick="restoreQuestionDraft()">↺ 发现未提交草稿，点击恢复</button><button onclick="clearBoard()">清空白板</button><button id=focusBtn onclick="focusMode()">专注</button><button onclick="helpBox.showModal()">F1 帮助</button></div><div id=fileStrip></div><div id=stack><div id="pad"></div><div id=splitY title="上下拖动调整终端高度，双击还原"></div><div id=terminalPane><footer><button id=outputBtn onclick="consoleTab(false)">终端</button><button id=inputBtn onclick="consoleTab(true)">标准输入</button><span></span><small>Ctrl + Enter 运行</small></footer><pre id=out></pre><textarea id=stdinBox placeholder="每行输入一组数据，供 input() 或 Scanner 读取"></textarea></div></div></section></main>
 <script>
 // CodeMirror, copyright (c) by Marijn Haverbeke and others
 // Distributed under an MIT license: https://codemirror.net/5/LICENSE
@@ -12257,7 +12290,7 @@ CodeMirror.defineMode("clike", function(config, parserConfig) {
 ;
 let catalog=DATASET,data=catalog.map(b=>b.items);const frame=document.querySelector('iframe')
 let mode=0,pos=0,q,revision=0,done=[],last=[0,0],view=0,serial=0
-const cm=CodeMirror(document.querySelector('#pad'),{value:'',mode:'python',theme:'ink',lineNumbers:true,indentUnit:4,tabSize:4,matchBrackets:true,autoCloseBrackets:true,styleActiveLine:true,extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    '),'Ctrl-Enter':()=>play.click(),'Shift-Tab':c=>c.indentSelection('subtract')}})
+const cm=CodeMirror(document.querySelector('#pad'),{value:'',mode:'python',theme:'ink',lineNumbers:true,indentUnit:4,tabSize:4,indentWithTabs:false,smartIndent:true,matchBrackets:true,autoCloseBrackets:true,styleActiveLine:true,extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.execCommand('insertSoftTab'),'Shift-Tab':c=>c.indentSelection('subtract'),Backspace:smartBackspace,'Ctrl-Enter':()=>play.click()}})
 async function api(path,extra={}){let res=await fetch('/'+path,{keepalive:extra.action==='stop'||path==='window'||path==='draft'||path==='set'&&['preferredLanguage','layout','clockMode','workspace','fontSize'].includes(extra.key),method:'POST',headers:{'X-Key':'TOKEN'},body:JSON.stringify({q:q?.[2]||null,round,...extra,...(['run','submit'].includes(path)?{bundle:collectFiles(),code:cm.getValue(),lang:lang.value,stdin:stdinBox.value}:{})})});if(!res.ok)throw Error();return res.json()}
 let windowPersistenceReady=false,lastNormalWindow=null,lastWindowSignature=''
 function isWindowMaximized(){
@@ -12311,7 +12344,7 @@ async function openQ(i,m=mode){
  await persistDraft()
  if(request!==pendingQ)return
  stopDebug();cm.clearGutter('breakpoints');resetClock()
- draftHintSerial++;draftInfo=null;draftRestore.hidden=true
+ clearTimeout(draftDelay);draftDirty=false;draftHintSerial++;draftInfo=null;draftRestore.hidden=true
  mode=m;pos=last[m]=i;q=data[m][i];let v=++revision;tab(0)
  savePref('workspace',{mode,pos,slug:q[2],last:[...last]})
  paintBanks()
@@ -12362,7 +12395,7 @@ async function tab(n){
  add('small',c.trim().split('\n')[0],b)
  let row=add('div','');row.className='record';row.append(b);let del=add('button','删除',row)
  del.onclick=async()=>{if(!confirm('永久删除这条提交记录？'))return;await api('delete',{id:rid});await refresh();if(view===2)tab(2)}
- b.onclick=()=>{if(jobId)return;for(let el of items.querySelectorAll('button'))el.className='';b.className='active';stopDebug();cm.clearGutter('breakpoints');resetClock();lang.value=l;language();resetFiles(JSON.parse(bundle||"null"));setEditorCode(c);stdinBox.value=input||'';consoleTab(false);out.textContent=r;cm.focus()}}
+ b.onclick=()=>{if(jobId)return;for(let el of items.querySelectorAll('button'))el.className='';b.className='active';stopDebug();cm.clearGutter('breakpoints');resetClock();clearTimeout(draftDelay);draftDirty=false;lang.value=l;language();resetFiles(JSON.parse(bundle||"null"));setEditorCode(c);stdinBox.value=input||'';draftDirty=false;consoleTab(false);out.textContent=r;cm.focus();notifyUser('已恢复提交记录；只有再次编辑才会生成新草稿')}}
  }}
 let counts={},jobId='',draftReady=false,draftDelay,noticeDelay
 function notifyUser(text,undo){
@@ -12381,8 +12414,70 @@ pad.addEventListener('wheel',e=>{
  e.preventDefault();e.stopPropagation()
  savePref('fontSize',font((prefs.fontSize||16)-Math.sign(e.deltaY)))
 },{passive:false,capture:true})
-let suppressDirty=false,draftInfo=null,draftHintSerial=0
+let suppressDirty=false,draftDirty=false,draftInfo=null,draftHintSerial=0
 function setEditorCode(code){suppressDirty=true;cm.setValue(code||'');suppressDirty=false}
+function indentationColumns(text,tabSize=4){
+ let column=0
+ for(const ch of String(text||'')){
+  if(ch===' ')column++
+  else if(ch==='\t')column+=tabSize-column%tabSize
+  else break
+ }
+ return column
+}
+function indentBackspaceLength(before,tabSize=4){
+ if(!/^[ \t]+$/.test(before||''))return 1
+ const column=indentationColumns(before,tabSize)
+ const target=Math.max(0,Math.floor((column-1)/tabSize)*tabSize)
+ let width=column,remove=0
+ while(remove<before.length&&width>target){
+  const ch=before[before.length-1-remove]
+  if(ch==='\t'){remove++;break}
+  width--;remove++
+ }
+ return Math.max(1,remove)
+}
+function indentGuideLevel(text,indentUnit=4,tabSize=4){
+ return Math.min(30,Math.floor(indentationColumns(text,tabSize)/indentUnit))
+}
+const indentGuideClass=/\bcm-indent-guides(?:-\d+)?\b/g
+function refreshIndentGuides(_,change){
+ const all=!change||change.origin==='setValue'
+ const from=all?cm.firstLine():change.from.line
+ const to=all?cm.lastLine():Math.min(cm.lastLine(),change.to.line+Math.max(0,(change.text?.length||1)-1))
+ for(let line=from;line<=to;line++){
+  const info=cm.lineInfo(line)
+  if(!info)continue
+  const classes=(info.bgClass||'').match(indentGuideClass)||[]
+  for(const cls of classes)cm.removeLineClass(info.handle,'background',cls)
+  const level=indentGuideLevel(info.text)
+  if(level){
+   cm.addLineClass(info.handle,'background','cm-indent-guides')
+   cm.addLineClass(info.handle,'background','cm-indent-guides-'+level)
+  }
+ }
+}
+function smartBackspace(cmd){
+ const ranges=cmd.listSelections()
+ if(!ranges.length)return CodeMirror.Pass
+ for(const range of ranges){
+  if(range.empty()){
+   const pos=range.head,line=cmd.getLine(pos.line).slice(0,pos.ch)
+   if(!pos.ch||!/^[ \t]+$/.test(line))return CodeMirror.Pass
+  }
+ }
+ cmd.operation(()=>{
+  for(const range of ranges.slice().reverse()){
+   const from=range.from(),to=range.to()
+   if(range.empty()){
+    const line=cmd.getLine(from.line),before=line.slice(0,from.ch)
+    const remove=indentBackspaceLength(before,cmd.options.tabSize)
+    cmd.replaceRange('',CodeMirror.Pos(from.line,from.ch-remove),from,'+delete')
+   }else cmd.replaceRange('',from,to,'+delete')
+  }
+ })
+}
+cm.on('change',refreshIndentGuides);cm.on('refresh',refreshIndentGuides);refreshIndentGuides()
 function snapshot(){
  return {mode,pos,bundle:collectFiles(),last:[...last],slug:q[2],code:cm.getValue(),input:stdinBox.value,language:lang.value}
 }
@@ -12392,20 +12487,21 @@ function draftHasContent(d){
  const f=d.bundle?.files||[]
  return f.length>1||f.some(x=>(x.code||'').trim())
 }
-function persistDraft(){
+function persistDraft(force=false){
  clearTimeout(draftDelay)
  if(!draftReady||!q)return Promise.resolve()
  if(exam)return saveAnswer()
+ if(!draftDirty&&force!==true)return queue
  const snapshotValue={mode,pos,slug:q[2],bundle:collectFiles(),code:cm.getValue(),stdin:stdinBox.value,language:lang.value,savedAt:Date.now()}
  const slug=snapshotValue.slug
- // 空白编辑器可能是“尚未恢复已有草稿”，不能据此删除服务端草稿。
- // 只有清空白板、成功提交或用户明确恢复/覆盖时才删除草稿。
- if(draftHasContent(snapshotValue))queue=queue.then(()=>api('draft',{action:'set',slug,value:snapshotValue})).catch(()=>{})
+ draftDirty=false
+ if(draftHasContent(snapshotValue))queue=queue.then(()=>api('draft',{action:'set',slug,value:snapshotValue})).catch(()=>{draftDirty=true})
+ else queue=queue.then(()=>api('draft',{action:'delete',slug})).catch(()=>{draftDirty=true})
  return queue
 }
-function dirty(){if(draftReady&&!suppressDirty){clearTimeout(draftDelay);draftDelay=setTimeout(persistDraft,180)}}
+function dirty(){if(draftReady&&!suppressDirty){draftDirty=true;clearTimeout(draftDelay);draftDelay=setTimeout(()=>persistDraft(),180)}}
 cm.on('change',dirty);stdinBox.addEventListener('input',dirty);lang.addEventListener('change',dirty)
-window.addEventListener('pagehide',persistDraft)
+window.addEventListener('pagehide',()=>persistDraft())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistDraft()})
 async function refreshDraftHint(){
  const serial=++draftHintSerial
@@ -12420,10 +12516,11 @@ async function refreshDraftHint(){
  }catch{}
 }
 function restoreDraft(d){
+ clearTimeout(draftDelay);draftDirty=false
  if(d.language&&[...lang.options].some(o=>o.value===d.language))lang.value=d.language
  language();resetFiles(d.bundle)
  setEditorCode(d.code||'')
- cm.clearHistory();stdinBox.value=d.stdin??d.input??'';hint();resetClock()
+ cm.clearHistory();stdinBox.value=d.stdin??d.input??'';draftDirty=false;hint();resetClock()
 }
 async function restoreQuestionDraft(){
  if(!q||exam||jobId||sessionId)return
@@ -12444,8 +12541,8 @@ async function clearQuestionDraft(slug=q?.[2]){
 function clearBoard(){
  if(jobId||sessionId)return notifyUser('请先停止运行或调试')
  const old=snapshot(),v=revision,slug=q?.[2],had=cm.getValue()||stdinBox.value||files.length>1
- cm.clearGutter('breakpoints');setEditorCode('');cm.clearHistory();stdinBox.value='';resetClock();hint();cm.focus();clearQuestionDraft(slug)
- if(had)notifyUser('白板已清空，未提交草稿已删除',()=>{if(v===revision&&!cm.getValue()&&!stdinBox.value){restoreDraft(old);persistDraft()}})
+ clearTimeout(draftDelay);draftDirty=false;cm.clearGutter('breakpoints');setEditorCode('');cm.clearHistory();stdinBox.value='';resetClock();hint();cm.focus();clearQuestionDraft(slug)
+ if(had)notifyUser('白板已清空，未提交草稿已删除',()=>{if(v===revision&&!cm.getValue()&&!stdinBox.value){restoreDraft(old);persistDraft(true)}})
 }
 async function stopJob(){
  const job=jobId
@@ -12472,7 +12569,7 @@ async function execute(save){
  try{
   const result=await api(save?'submit':'run',{elapsedMs,job})
   if(v===revision)out.textContent=(save&&!result.cancelled?'已保存提交 · ':'')+result.text
-  if(save&&!result.cancelled){clearTimeout(draftDelay);draftInfo=null;draftRestore.hidden=true;await clearQuestionDraft(q[2]);await refresh();if(view===2)tab(2);if(view===1)filterBox.oninput()}
+  if(save&&!result.cancelled){clearTimeout(draftDelay);draftDirty=false;draftInfo=null;draftRestore.hidden=true;await clearQuestionDraft(q[2]);await refresh();if(view===2)tab(2);if(view===1)filterBox.oninput()}
   else if(result.cancelled&&elapsedMs!=null&&clockState==='finished'){clockState='paused';drawClock()}
  }catch{if(elapsedMs!=null&&revision===v&&clockState==='finished'){clockState='paused';drawClock()}out.textContent='请求失败，请检查本地服务。'}
  finally{jobId='';halt.hidden=true;submit.disabled=play.disabled=debugBtn.disabled=lang.disabled=false}
@@ -12752,7 +12849,7 @@ function paintFiles(){
  for(const f of files){let b=add('button',f.name,fileStrip);b.classList.toggle('active',f.id===activeFile);b.onclick=()=>switchFile(f);b.ondblclick=()=>renameFile(f);b.title='点击编辑并作为运行入口，双击重命名'}
  add('button','＋ 新建',fileStrip).onclick=()=>renameFile()
  add('button','重命名',fileStrip).onclick=()=>renameFile(files.find(a=>a.id===activeFile))
- if(files.length>1)add('button','删除',fileStrip).onclick=()=>{if(sessionId||jobId||!confirm('删除当前文件？'))return;files=files.filter(f=>f.id!==activeFile);switchFile(files[0])}
+ if(files.length>1)add('button','删除',fileStrip).onclick=()=>{if(sessionId||jobId||!confirm('删除当前文件？'))return;files=files.filter(f=>f.id!==activeFile);switchFile(files[0]);dirty()}
 }
 function renameFile(f){
  if(sessionId||jobId)return
@@ -12760,11 +12857,11 @@ function renameFile(f){
  if(!name)return
  if(!/^[a-z_]\w{0,55}\.(py|cpp|c|h|hpp|java)$/i.test(name)||/^(con|prn|aux|nul|com\d|lpt\d)\./i.test(name)||files.some(x=>x!==f&&x.name.toLowerCase()===name.toLowerCase()))return notifyUser('文件名不合法或重名')
  if(f){f.name=name;paintFiles();dirty();return}
- let next={id:crypto.randomUUID(),name,code:''};files.push(next);switchFile(next)
+ let next={id:crypto.randomUUID(),name,code:''};files.push(next);switchFile(next);dirty()
 }
 function switchFile(f){
  if(jobId||sessionId||activeFile===f.id)return
- collectFiles();activeFile=f.id;cm.clearGutter('breakpoints');cm.setValue(f.code);cm.clearHistory();paintFiles();cm.focus();dirty()
+ collectFiles();activeFile=f.id;cm.clearGutter('breakpoints');suppressDirty=true;cm.setValue(f.code);suppressDirty=false;cm.clearHistory();paintFiles();cm.focus();refreshIndentGuides()
 }
 function favorite(x){return !!info(x).favorite}
 function toggleFav(x){savePref(x[2],{...info(x),favorite:!favorite(x)});paintStar();if(view===1)filterBox.oninput()}
