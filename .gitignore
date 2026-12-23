@@ -1,0 +1,12 @@
+build/
+runtime/
+jdk/
+w64devkit/
+userdata/
+*.db*
+*.class
+*.exe
+*.zip
+__pycache__/
+*.json
+!example-bank.json
