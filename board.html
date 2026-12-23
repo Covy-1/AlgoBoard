@@ -546,6 +546,24 @@ dialog small{font-size:14px;color:#a4adbc}
 #intro button:disabled{cursor:wait;opacity:.55}
 #intro small{color:#a3b8b1}
 body.empty main,body.empty header,body.empty #hub nav button:nth-child(-n+2){display:none}
+#updateBanner{position:relative;z-index:20;min-height:64px;padding:10px 18px;display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#102b24 0%,#173e32 58%,#1d4b3b 100%);border-bottom:1px solid #376c58;box-shadow:0 8px 24px #0005;overflow:hidden}
+#updateBanner:after{content:'';position:absolute;right:15%;top:-95px;width:230px;height:230px;border-radius:50%;background:#8ce9b91a;pointer-events:none}
+#updateBanner .updateIcon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#a2edc1;color:#103222;font:700 22px/1 "Segoe UI",sans-serif;box-shadow:0 5px 15px #0003}
+#updateBanner .updateText{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+#updateBanner .updateText strong{font-size:15px;color:#eafff3;letter-spacing:.1px}
+#updateBanner .updateText small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b7d5c8;font-size:13px}
+#updateBanner .updateAction{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 18px;border-radius:10px;background:#a2edc1;color:#103222;font-weight:700;font-size:14px;box-shadow:0 5px 16px #0003;transition:.15s}
+#updateBanner .updateAction:hover{background:#c9ffdf;color:#0b2d1d;transform:translateY(-1px)}
+#updateBanner .updateClose{position:relative;z-index:1;width:34px;height:34px;padding:0;font-size:22px;line-height:1;color:#bcd3c8}
+#updateBanner .updateClose:hover{background:#ffffff17;color:#fff}
+body.update-available main{height:calc(100vh - 130px)}
+body.exam.update-available main{height:calc(100vh - 118px)}
+body.focus #updateBanner{display:none}
+body.focus main{height:100vh!important}
+#draftRestore:not([hidden]){display:inline-flex!important;align-items:center;gap:7px;background:#a2edc1;color:#103222;border:1px solid #c5ffdc;border-radius:9px;padding:8px 15px!important;font-weight:700;font-size:13px!important;box-shadow:0 0 0 3px #8be8b820,0 5px 16px #0003;animation:draftPulse 2.2s ease-in-out infinite}body.exam #draftRestore{display:none!important}
+#draftRestore:hover{background:#cbffdf;color:#092515;transform:translateY(-1px)}
+@keyframes draftPulse{0%,100%{box-shadow:0 0 0 3px #8be8b820,0 5px 16px #0003}50%{box-shadow:0 0 0 6px #8be8b810,0 5px 18px #0004}}
+@media(max-width:900px){#updateBanner .updateText small{display:none}#updateBanner{gap:9px;padding-inline:12px}#updateBanner .updateAction{min-width:auto;padding-inline:14px}}
 </style>
 <section hidden id=emptyCard><img class=logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNjIiIGZpbGw9IiMxMDI2MjIiLz4KPHBhdGggZD0iTTUyIDE3OSBMMTEyIDYxIFExMjIgNDMgMTMzIDYxIEwxODEgMTQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5M2VmYzAiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTA5IDE4MiBMMjAwIDE4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmZGY3IiBzdHJva2Utd2lkdGg9IjIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTIxIiBjeT0iMTMwIiByPSIxMiIgZmlsbD0iIzkzZWZjMCIvPgo8L3N2Zz4NCg=="><h2>从自己的题库开始</h2>
 <p>这里还没有题目。导入你有权使用的 JSON 文件，或手动创建第一份复习题库。</p>
@@ -555,13 +573,14 @@ body.empty main,body.empty header,body.empty #hub nav button:nth-child(-n+2){dis
 <p><strong>应用不附带题库。</strong>请自行导入有权使用的 JSON 题库，或在题库管理中手动录题。</p>
 <small>已内置 Python、Java、C 和 C++。代码会在你的电脑上执行，请只运行可信代码。</small>
 <div class=row><button id=welcomeClose disabled>稍后导入</button><button id=welcomeImport class=go disabled>请稍候 3 秒</button></div></dialog>
+<div id=updateBanner hidden><div class=updateIcon>↓</div><div class=updateText><strong>发现新版本 <span id=updateVersion></span></strong><small>可手动下载并覆盖安装，原有记录、设置与本地题库都会保留。</small></div><a id=updateDownload class=updateAction target=_blank rel=noopener>下载更新</a><button id=updateDismiss class=updateClose title="本次不再提醒">×</button></div>
 <header><div id=brand><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNjIiIGZpbGw9IiMxMDI2MjIiLz4KPHBhdGggZD0iTTUyIDE3OSBMMTEyIDYxIFExMjIgNDMgMTMzIDYxIEwxODEgMTQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5M2VmYzAiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTA5IDE4MiBMMjAwIDE4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmZGY3IiBzdHJva2Utd2lkdGg9IjIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTIxIiBjeT0iMTMwIiByPSIxMiIgZmlsbD0iIzkzZWZjMCIvPgo8L3N2Zz4NCg==" alt="">Covy</div><select id=bankPicker title="切换本地题库"></select><button id=manageBtn onclick="showHub('bank')">题库管理</button><button id=hubBtn onclick="showHub('stats')">工具</button><span></span><div id=meter><div id=bar></div></div><small id=progress></small><button id=dice onclick="randomQ()" title="Alt + R">⤨　随机</button><button id=drawMenu onclick="showDraw()" title="随机抽题设置">▾</button><div id=count></div></header>
 <main><section id=left><nav><button data-tab="0" onclick="tab(view===0?0:0)">题目描述</button><button id=backQ title="Alt + ←" onclick="openQ(pos-1)">‹ 上一题</button><button id=forwardQ title="Alt + →" onclick="openQ(pos+1)">下一题 ›</button><button data-tab="1" onclick="tab(view===1?0:1)">☰ 题单</button><span></span><button data-tab="2" onclick="tab(view===2?0:2)">提交记录</button><button data-tab="3" onclick="tab(view===3?0:3)">复习</button><a id=link target=_blank rel=noopener>原题 ↗</a></nav>
 <article id=desc><h2 id=titleQ></h2><div class=row><div id=meta></div><span></span><button id=favBtn onclick="toggleFav(q)" title="收藏">☆</button><button id=badge popovertarget=choices></button><div id=choices popover></div><select hidden id=level title="掌握程度"></select></div><iframe sandbox="allow-same-origin" style="visibility:hidden"></iframe></article>
 <div id=panel hidden><div id=listTools hidden><input id=filterBox placeholder="搜索题号或题名"><button id=topicToggle></button></div><div id=filters hidden><select id=fltDiff><option value="">难度</option><option value=1>简单</option><option value=2>中等</option><option value=3>困难</option></select><select id=fltLevel><option value="">掌握程度</option></select><select id=fltDone><option value="">本轮状态</option><option value=yes>已提交</option><option value=no>未提交</option></select><select id=fltTimes><option value="">练习次数</option><option value=0>未练习</option><option value=1>1 次</option><option value=2>2 次</option><option value=many>3 次及以上</option></select><button id=onlyStar>★ 收藏</button><button id=resetFilters>重置</button></div><div id=items></div></div></section>
 <div id=grip title="拖动调节宽度 · 双击重置"></div>
 <section id=right><nav><select id=lang><option>Python 3</option><option>Java</option><option>C++</option><option>C</option></select><select id=clockMode aria-label="计时模式" title="自动计时从首次键入字符开始"><option value=manual>手动计时</option><option value=auto>自动计时</option></select><button id=timer title="点击开始或暂停计时">▷ 00:00</button><span></span><button id=debugBtn title="点击行号设置断点，无断点时从首行开始" onclick="debugAction('start')">调试</button><div id=controls hidden><button onclick="debugAction('step')">单步</button> <button onclick="debugAction('continue')">继续</button> <button onclick="stopDebug()">停止</button></div><button id=halt hidden onclick="stopJob()">停止</button><button id=play onclick="execute(false)">▷ 运行</button><button id=submit onclick="execute(true)">提交</button></nav>
-<div id=tools><small id=fontLabel title="Ctrl + 滚轮">16 px</small><button onclick="clearBoard()">清空白板</button><button id=focusBtn onclick="focusMode()">专注</button><button onclick="helpBox.showModal()">F1 帮助</button></div><div id=fileStrip></div><div id=stack><div id="pad"></div><div id=splitY title="上下拖动调整终端高度，双击还原"></div><div id=terminalPane><footer><button id=outputBtn onclick="consoleTab(false)">终端</button><button id=inputBtn onclick="consoleTab(true)">标准输入</button><span></span><small>Ctrl + Enter 运行</small></footer><pre id=out></pre><textarea id=stdinBox placeholder="每行输入一组数据，供 input() 或 Scanner 读取"></textarea></div></div></section></main>
+<div id=tools><small id=fontLabel title="Ctrl + 滚轮">16 px</small><button id=draftRestore hidden onclick="restoreQuestionDraft()">↺ 发现草稿，点击恢复</button><button onclick="clearBoard()">清空白板</button><button id=focusBtn onclick="focusMode()">专注</button><button onclick="helpBox.showModal()">F1 帮助</button></div><div id=fileStrip></div><div id=stack><div id="pad"></div><div id=splitY title="上下拖动调整终端高度，双击还原"></div><div id=terminalPane><footer><button id=outputBtn onclick="consoleTab(false)">终端</button><button id=inputBtn onclick="consoleTab(true)">标准输入</button><span></span><small>Ctrl + Enter 运行</small></footer><pre id=out></pre><textarea id=stdinBox placeholder="每行输入一组数据，供 input() 或 Scanner 读取"></textarea></div></div></section></main>
 <script>
 // CodeMirror, copyright (c) by Marijn Haverbeke and others
 // Distributed under an MIT license: https://codemirror.net/5/LICENSE
@@ -12239,7 +12258,7 @@ CodeMirror.defineMode("clike", function(config, parserConfig) {
 let catalog=DATASET,data=catalog.map(b=>b.items);const frame=document.querySelector('iframe')
 let mode=0,pos=0,q,revision=0,done=[],last=[0,0],view=0,serial=0
 const cm=CodeMirror(document.querySelector('#pad'),{value:'',mode:'python',theme:'ink',lineNumbers:true,indentUnit:4,tabSize:4,matchBrackets:true,autoCloseBrackets:true,styleActiveLine:true,extraKeys:{Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    '),'Ctrl-Enter':()=>play.click(),'Shift-Tab':c=>c.indentSelection('subtract')}})
-async function api(path,extra={}){let res=await fetch('/'+path,{keepalive:extra.action==='stop'||path==='window'||path==='set'&&['preferredLanguage','layout','clockMode','workspace','fontSize'].includes(extra.key),method:'POST',headers:{'X-Key':'TOKEN'},body:JSON.stringify({q:q?.[2]||null,round,...extra,...(['run','submit'].includes(path)?{bundle:collectFiles(),code:cm.getValue(),lang:lang.value,stdin:stdinBox.value}:{})})});if(!res.ok)throw Error();return res.json()}
+async function api(path,extra={}){let res=await fetch('/'+path,{keepalive:extra.action==='stop'||path==='window'||path==='draft'||path==='set'&&['preferredLanguage','layout','clockMode','workspace','fontSize'].includes(extra.key),method:'POST',headers:{'X-Key':'TOKEN'},body:JSON.stringify({q:q?.[2]||null,round,...extra,...(['run','submit'].includes(path)?{bundle:collectFiles(),code:cm.getValue(),lang:lang.value,stdin:stdinBox.value}:{})})});if(!res.ok)throw Error();return res.json()}
 let windowPersistenceReady=false,lastNormalWindow=null,lastWindowSignature=''
 function isWindowMaximized(){
  const availLeft=screen.availLeft??0,availTop=screen.availTop??0
@@ -12286,19 +12305,20 @@ async function openQ(i,m=mode){
  if(jobId)return notifyUser('请先停止运行再切题')
  const request=++pendingQ
  if(q&&mode===m&&i===pos)return tab(0)
- if(!examJump&&(cm.getValue()||stdinBox.value||files.length>1)&&!prefs.warned){
- if(!confirm('切题将清空代码和输入，已提交的记录可恢复。确认后不再提醒。'))return
- savePref('warned',true)}
  let body
  try{body=await loadBody(data[m][i][2])}catch{out.textContent='题面加载失败，请重试';return}
  if(request!==pendingQ)return
+ await persistDraft()
+ if(request!==pendingQ)return
  stopDebug();cm.clearGutter('breakpoints');resetClock()
+ draftHintSerial++;draftInfo=null;draftRestore.hidden=true
  mode=m;pos=last[m]=i;q=data[m][i];let v=++revision;tab(0)
+ savePref('workspace',{mode,pos,slug:q[2],last:[...last]})
  paintBanks()
  backQ.disabled=!i;forwardQ.disabled=i===data[m].length-1;count.textContent=String(i+1).padStart(data[m].length>=10?2:1,'0')+' / '+data[mode].length
  titleQ.textContent=q[0]+'. '+q[1];meta.textContent=['','简单','中等','困难'][q[3]]+'　·　'+(rankBank(m)?'出现 '+q[4]+' 次':q[4]);meta.style.color=['','#79ddb1','#f1be75','#fb8587'][q[3]]
  link.hidden=!q[5];link.href=q[5]||''
- resetFiles();cm.setValue('');cm.clearHistory();stdinBox.value='';hint();progressUpdate();persistDraft()
+ resetFiles();setEditorCode('');cm.clearHistory();stdinBox.value='';hint();progressUpdate()
  decorate()
  const doc=frame.contentDocument
  if(!doc.querySelector('style')){
@@ -12309,6 +12329,7 @@ async function openQ(i,m=mode){
  doc.defaultView.scrollTo(0,0)
  desc.scrollTop=0
  frame.style.visibility='visible'
+ refreshDraftHint()
  for(let j of [i-1,i+1])if(data[m][j])loadBody(data[m][j][2]).catch(()=>{})
 }
 function add(tag,t,parent=items){let a=document.createElement(tag);a.textContent=t;parent.append(a);return a}
@@ -12341,7 +12362,7 @@ async function tab(n){
  add('small',c.trim().split('\n')[0],b)
  let row=add('div','');row.className='record';row.append(b);let del=add('button','删除',row)
  del.onclick=async()=>{if(!confirm('永久删除这条提交记录？'))return;await api('delete',{id:rid});await refresh();if(view===2)tab(2)}
- b.onclick=()=>{if(jobId)return;for(let el of items.querySelectorAll('button'))el.className='';b.className='active';stopDebug();cm.clearGutter('breakpoints');resetClock();lang.value=l;language();resetFiles(JSON.parse(bundle||"null"));cm.setValue(c);stdinBox.value=input||'';consoleTab(false);out.textContent=r;cm.focus()}}
+ b.onclick=()=>{if(jobId)return;for(let el of items.querySelectorAll('button'))el.className='';b.className='active';stopDebug();cm.clearGutter('breakpoints');resetClock();lang.value=l;language();resetFiles(JSON.parse(bundle||"null"));setEditorCode(c);stdinBox.value=input||'';consoleTab(false);out.textContent=r;cm.focus()}}
  }}
 let counts={},jobId='',draftReady=false,draftDelay,noticeDelay
 function notifyUser(text,undo){
@@ -12360,27 +12381,71 @@ pad.addEventListener('wheel',e=>{
  e.preventDefault();e.stopPropagation()
  savePref('fontSize',font((prefs.fontSize||16)-Math.sign(e.deltaY)))
 },{passive:false,capture:true})
+let suppressDirty=false,draftInfo=null,draftHintSerial=0
+function setEditorCode(code){suppressDirty=true;cm.setValue(code||'');suppressDirty=false}
 function snapshot(){
  return {mode,pos,bundle:collectFiles(),last:[...last],slug:q[2],code:cm.getValue(),input:stdinBox.value,language:lang.value}
 }
-function persistDraft(){
- if(exam)return saveAnswer()
- clearTimeout(draftDelay)
- if(draftReady&&q)return savePref('workspace',snapshot())
+function draftHasContent(d){
+ if(!d)return false
+ if((d.code||'').trim()||(d.stdin??d.input??''))return true
+ const f=d.bundle?.files||[]
+ return f.length>1||f.some(x=>(x.code||'').trim())
 }
-function dirty(){if(draftReady){clearTimeout(draftDelay);draftDelay=setTimeout(persistDraft,180)}}
+function persistDraft(){
+ clearTimeout(draftDelay)
+ if(!draftReady||!q)return Promise.resolve()
+ if(exam)return saveAnswer()
+ const snapshotValue={mode,pos,slug:q[2],bundle:collectFiles(),code:cm.getValue(),stdin:stdinBox.value,language:lang.value,savedAt:Date.now()}
+ const slug=snapshotValue.slug
+ // 空白编辑器可能是“尚未恢复已有草稿”，不能据此删除服务端草稿。
+ // 只有清空白板、成功提交或用户明确恢复/覆盖时才删除草稿。
+ if(draftHasContent(snapshotValue))queue=queue.then(()=>api('draft',{action:'set',slug,value:snapshotValue})).catch(()=>{})
+ return queue
+}
+function dirty(){if(draftReady&&!suppressDirty){clearTimeout(draftDelay);draftDelay=setTimeout(persistDraft,180)}}
 cm.on('change',dirty);stdinBox.addEventListener('input',dirty);lang.addEventListener('change',dirty)
 window.addEventListener('pagehide',persistDraft)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistDraft()})
+async function refreshDraftHint(){
+ const serial=++draftHintSerial
+ if(!q||exam){draftInfo=null;draftRestore.hidden=true;return}
+ draftInfo=null;draftRestore.hidden=true
+ const slug=q[2]
+ try{
+  const d=await api('draft',{action:'get',slug})
+  if(serial!==draftHintSerial||q?.[2]!==slug||!draftHasContent(d))return
+  draftInfo=d;draftRestore.hidden=false
+  draftRestore.title=d.savedAt?'草稿保存于 '+new Date(d.savedAt).toLocaleString():'恢复该题尚未提交的草稿'
+ }catch{}
+}
 function restoreDraft(d){
- if(d.code||d.bundle?.files.length>1){lang.value=d.language;language();resetFiles(d.bundle)}else resetFiles()
- cm.setValue(d.code||'');cm.clearHistory();stdinBox.value=d.input||'';hint();resetClock()
+ if(d.language&&[...lang.options].some(o=>o.value===d.language))lang.value=d.language
+ language();resetFiles(d.bundle)
+ setEditorCode(d.code||'')
+ cm.clearHistory();stdinBox.value=d.stdin??d.input??'';hint();resetClock()
+}
+async function restoreQuestionDraft(){
+ if(!q||exam||jobId||sessionId)return
+ const slug=q[2]
+ try{
+  const d=draftInfo||await api('draft',{action:'get',slug})
+  if(!draftHasContent(d)){draftInfo=null;draftRestore.hidden=true;return}
+  restoreDraft(d);draftInfo=null;draftRestore.hidden=true;cm.focus();notifyUser('草稿已恢复，提交后会自动清除')
+ }catch{notifyUser('草稿读取失败，请重试')}
+}
+async function clearQuestionDraft(slug=q?.[2]){
+ clearTimeout(draftDelay)
+ if(!slug)return
+ if(q?.[2]===slug){draftInfo=null;draftRestore.hidden=true}
+ queue=queue.then(()=>api('draft',{action:'delete',slug})).catch(()=>{})
+ await queue
 }
 function clearBoard(){
  if(jobId||sessionId)return notifyUser('请先停止运行或调试')
- const old=snapshot(),v=revision
- cm.clearGutter('breakpoints');cm.setValue('');cm.clearHistory();stdinBox.value='';resetClock();hint();cm.focus();persistDraft()
- if(old.code||old.input)notifyUser('白板已清空',()=>{if(v===revision&&!cm.getValue()&&!stdinBox.value)restoreDraft(old)})
+ const old=snapshot(),v=revision,slug=q?.[2],had=cm.getValue()||stdinBox.value||files.length>1
+ cm.clearGutter('breakpoints');setEditorCode('');cm.clearHistory();stdinBox.value='';resetClock();hint();cm.focus();clearQuestionDraft(slug)
+ if(had)notifyUser('白板已清空，未提交草稿已删除',()=>{if(v===revision&&!cm.getValue()&&!stdinBox.value){restoreDraft(old);persistDraft()}})
 }
 async function stopJob(){
  const job=jobId
@@ -12407,7 +12472,7 @@ async function execute(save){
  try{
   const result=await api(save?'submit':'run',{elapsedMs,job})
   if(v===revision)out.textContent=(save&&!result.cancelled?'已保存提交 · ':'')+result.text
-  if(save&&!result.cancelled){await refresh();if(view===2)tab(2);if(view===1)filterBox.oninput()}
+  if(save&&!result.cancelled){clearTimeout(draftDelay);draftInfo=null;draftRestore.hidden=true;await clearQuestionDraft(q[2]);await refresh();if(view===2)tab(2);if(view===1)filterBox.oninput()}
   else if(result.cancelled&&elapsedMs!=null&&clockState==='finished'){clockState='paused';drawClock()}
  }catch{if(elapsedMs!=null&&revision===v&&clockState==='finished'){clockState='paused';drawClock()}out.textContent='请求失败，请检查本地服务。'}
  finally{jobId='';halt.hidden=true;submit.disabled=play.disabled=debugBtn.disabled=lang.disabled=false}
@@ -12648,15 +12713,28 @@ async function debugAction(action){
 }
 window.addEventListener('pagehide',stopDebug)
 
+async function checkForUpdate(){
+ try{
+  const info=await api('update')
+  if(!info.available||!info.downloadUrl||prefs.dismissedUpdate===info.version)return
+  updateVersion.textContent='v'+String(info.version||'').replace(/^v/i,'')
+  updateDownload.href=info.downloadUrl
+  updateDownload.title=info.notes||'下载新版 Covy 安装包'
+  updateBanner.hidden=false;document.body.classList.add('update-available')
+ }catch{}
+}
+updateDismiss.onclick=()=>{
+ const version=updateVersion.textContent.replace(/^v/i,'')
+ updateBanner.hidden=true;document.body.classList.remove('update-available');savePref('dismissedUpdate',version)
+}
 function saveLayout(){savePref('layout',{width:widthShare,terminalShare})}
 async function init(){prefs=await api('prefs');clockMode.value=prefs.clockMode==='auto'?'auto':'manual';if(prefs.layout){size(prefs.layout.width??45);resizeTerminal(prefs.layout.terminalShare??(prefs.layout.height&&stack.clientHeight>10?100*(prefs.layout.height+43)/(stack.clientHeight-10):30))}round=prefs.round||1;if([...lang.options].some(o=>o.value===prefs.preferredLanguage))lang.value=prefs.preferredLanguage;language();font(prefs.fontSize||16)
  const d=prefs.workspace
  if(d&&!catalog[d.mode]?.hidden&&data[d.mode]?.some(x=>x[2]===d.slug)){
- d.pos=data[d.mode].findIndex(x=>x[2]===d.slug)
- last=d.last||[0,0];await openQ(d.pos,d.mode)
- if(d.code||d.input||d.bundle?.files.length>1){restoreDraft(d);notifyUser('已恢复上次的临时草稿')}
+  d.pos=data[d.mode].findIndex(x=>x[2]===d.slug)
+  last=d.last||[0,0];await openQ(d.pos,d.mode)
  }else await openQ(0,catalog.findIndex(b=>!b.hidden))
- draftReady=true;await refresh();if(prefs.activeExam){exam=prefs.activeExam;await enterExam()}
+ draftReady=true;await refresh();if(prefs.activeExam){exam=prefs.activeExam;await enterExam()}else await refreshDraftHint()
 }
 let files=[],activeFile='',fileSeq=0,exam=null,examJump=false,hubSerial=0
 const ext=()=>({'Python 3':'py','C++':'cpp','C':'c','Java':'java'})[lang.value]
@@ -12818,7 +12896,11 @@ async function endExam(auto){
  const d=prefs.workspace
  exam=null;examJump=false;draftReady=false;document.body.classList.remove('exam');interviewBar.hidden=true
  while(jobId)await new Promise(r=>setTimeout(r,50))
- q=null;await openQ(d.pos,d.mode);restoreDraft(d);draftReady=true
+ q=null
+ const fallback=catalog.findIndex(b=>!b.hidden)
+ if(d&&!catalog[d.mode]?.hidden&&data[d.mode]?.[d.pos])await openQ(d.pos,d.mode)
+ else await openQ(0,fallback)
+ draftReady=true;await refreshDraftHint()
  showHub('exam');reviewExam(0)
 }
 function reviewExam(i){
@@ -12940,6 +13022,7 @@ async function bootBoard(){
   prefs=await api('prefs')
  }else await init()
  setupWindowPersistence()
+ checkForUpdate()
  if(!fresh)return
  let ready=false
  intro.oncancel=e=>{if(!ready)e.preventDefault()}

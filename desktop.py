@@ -1,6 +1,8 @@
 import json, sqlite3, secrets, subprocess as sp, tempfile, webbrowser, os, sys, re
+import urllib.request
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+APP_VERSION='1.0.0'
 root=Path(__file__).resolve().parent
 appdata=Path(os.environ['LOCALAPPDATA'])/'Covy'
 home=appdata/'Data'
@@ -314,7 +316,9 @@ class Handler(BaseHTTPRequestHandler):
     except Exception:r='<p>题面加载失败，请检查导入的文件。</p>'
    elif self.path=='/history':r=c.execute('select t,lang,code,result,input,rowid,round,elapsed_ms,bundle from runs where q=? order by rowid desc',(q,)).fetchall()
    elif self.path=='/done':r=[a[0] for a in c.execute('select distinct q from runs where round=?',(x['round'],))]
-   elif self.path=='/prefs':r={k:json.loads(v) for k,v in c.execute('select k,v from prefs')}
+   elif self.path=='/prefs':r={k:json.loads(v) for k,v in c.execute("select k,v from prefs where k not like 'draft:%'")}
+   elif self.path=='/draft':r=draft_pref(c,x)
+   elif self.path=='/update':r=check_update()
    elif self.path=='/set':
     c.execute('insert or replace into prefs values(?,?)',(x['key'],json.dumps(x['value'])))
     r=True
@@ -327,10 +331,54 @@ class Handler(BaseHTTPRequestHandler):
     if ms!=None:r=r.split('\n',1)[0]+' · '+('编译耗时' if r.startswith('编译') else '运行耗时')+' '+str(ms)+' ms'+r[len(r.split('\n',1)[0]):]
     if self.path=='/submit' and not cancelled:
      c.execute('insert into runs(q,lang,code,result,input,round,elapsed_ms,bundle) values(?,?,?,?,?,?,?,?)',(q,x['lang'],x['code'],r,x.get('stdin',''),x['round'],x.get('elapsedMs'),json.dumps(x.get('bundle'))))
+     c.execute('delete from prefs where k=?',('draft:'+q,))
      c.commit()
     r=dict(text=r,cancelled=cancelled)
    else:return self.send_error(404)
   self.reply(json.dumps(r),'application/json')
+def draft_pref(c,x):
+ action=x.get('action')
+ slug=str(x.get('slug') or x.get('q') or '').strip()
+ if not re.fullmatch(r'[\w:.-]{1,300}',slug):raise ValueError('题目标识无效')
+ key='draft:'+slug
+ if action=='get':
+  row=c.execute('select v from prefs where k=?',(key,)).fetchone()
+  return json.loads(row[0]) if row else None
+ if action=='delete':
+  c.execute('delete from prefs where k=?',(key,));c.commit();return True
+ if action!='set':raise ValueError('草稿操作无效')
+ value=x.get('value')
+ if not isinstance(value,dict):raise ValueError('草稿格式错误')
+ value={k:value.get(k) for k in ('code','language','bundle','stdin','mode','savedAt')}
+ value['slug']=slug
+ value['savedAt']=int(time.time()*1000)
+ payload=json.dumps(value,ensure_ascii=False)
+ if len(payload.encode('utf8'))>5*1024*1024:raise ValueError('草稿过大')
+ c.execute('insert or replace into prefs values(?,?)',(key,payload));c.commit();return True
+
+def _version_key(value):
+ match=re.search(r'(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?',str(value or ''))
+ if not match:return None
+ major,minor,patch=map(int,match.group(1,2,3))
+ return (major,minor,patch,0 if match.group(4) else 1,match.group(4) or '')
+
+def check_update():
+ result=dict(available=False,currentVersion=APP_VERSION)
+ try:
+  request=urllib.request.Request('https://api.github.com/repos/Covy-1/AlgoBoard/releases/latest',headers={'Accept':'application/vnd.github+json','User-Agent':'Covy/'+APP_VERSION})
+  with urllib.request.urlopen(request,timeout=5) as response:
+   release=json.loads(response.read().decode('utf8'))
+  if release.get('draft') or release.get('prerelease'):return result
+  tag=release.get('tag_name','')
+  latest=_version_key(tag);current=_version_key(APP_VERSION)
+  if not latest or not current or latest<=current:return result
+  asset=next((a for a in release.get('assets',[]) if a.get('name')=='Covy-Setup-x64.exe'),None)
+  if not asset:return result
+  result.update(available=True,version=tag.lstrip('vV'),releaseUrl=release.get('html_url',''),downloadUrl=asset.get('browser_download_url',''),notes=(release.get('body') or '')[:1200])
+ except Exception:
+  pass
+ return result
+
 def _work_areas():
  import ctypes
  from ctypes import wintypes
@@ -424,10 +472,9 @@ def launch_window_args():
  return args
 
 def open_server():
- for port in range(48921,48931):
-  try:return ThreadingHTTPServer(('127.0.0.1',port),Handler)
-  except OSError:pass
- return ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ server.daemon_threads=True
+ return server
 
 if __name__=='__main__':
  server=open_server()
@@ -440,7 +487,7 @@ if __name__=='__main__':
   threading.Event().wait()
  threading.Thread(target=server.serve_forever,daemon=True).start()
  try:
-  sp.run([str(edge),'--app=http://'+host,'--no-first-run','--disable-background-mode','--disable-sync','--user-data-dir='+str(appdata/'Edge')]+launch_window_args())
+  sp.run([str(edge),'--app=http://'+host,'--no-first-run','--disable-background-mode','--disable-sync','--proxy-bypass-list=127.0.0.1;localhost;[::1]','--user-data-dir='+str(appdata/'Edge')]+launch_window_args())
  finally:
   server.shutdown()
 
